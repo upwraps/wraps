@@ -45,7 +45,8 @@
   // ============================================================
   const configured = !/PUT_YOUR/.test(S.discordClientId + S.discordGuildId);
   const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.protocol === "file:";
-  const redirectUri = location.origin + location.pathname;
+  // always the folder URL with a trailing slash, e.g. https://you.github.io/wraps/ (must match Discord's Redirects list exactly)
+  const redirectUri = location.origin + location.pathname.replace(/index\.html$/, "").replace(/([^/])$/, "$1/");
   const AUTH_KEY = "wr_auth";
 
   function loginUrl() {
